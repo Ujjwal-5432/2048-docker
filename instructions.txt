@@ -1,0 +1,58 @@
+Step 1: Go to Elastic Beanstalk Console
+
+AWS → Services → Elastic Beanstalk → Create a new environment
+
+Step 2: Choose environment type
+
+Web server environment → Docker
+
+Platform → Docker
+
+Step 3: Configure your environment
+
+Application code → Choose Upload your code → upload your project ZIP from GitHub repo (or download ZIP locally)
+
+Or you can use GitHub repository integration (optional)
+
+Environment name & domain → Give a new name (or reuse old style: 2048-env)
+
+Instance type → t2.micro or t3.micro (Free Tier eligible)
+
+Step 4: Service roles / instance profile
+
+Use the same roles you created before:
+
+Service role → Elastic Beanstalk – Environment
+
+EC2 instance profile → Elastic Beanstalk – Compute
+
+Step 5: Launch environment
+
+Click Create environment
+
+EB will:
+
+Launch a new EC2 instance
+
+Deploy your Docker container
+
+Give you a new public URL
+
+Step 6: Access your app
+
+Wait until environment status = Green / Healthy
+
+Open the URL → your 2048 game is live again
+
+✅ TL;DR workflow for zero-cost
+Step	Action
+Terminate EB environment	Stop all charges when not showing project
+Keep project in GitHub	Safe storage of code & Dockerfile
+Redeploy when needed	EB → Web server → Docker → upload code → launch
+Access new URL	Done once EB is healthy
+
+💡 Tip: To avoid generating a new URL every time, you can connect a custom domain pointing to the EB CNAME — optional for resume.
+
+If you want, I can give you a step-by-step “resume-friendly zero-cost workflow” for this project so you can show it to recruiters anytime without paying AWS charges.
+
+Do you want me to do that?
